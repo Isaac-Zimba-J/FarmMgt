@@ -10,7 +10,9 @@ public class Chicken : Animal
     {
     }
 
-    public override Product Produce() => new(ProductType.Eggs, ConvertFeed(1));
+    protected override int FeedPerItem => 1;
+
+    public override Product Produce() => new(ProductType.Eggs, ReadyItems);
 
     public override string MakeSound() => "Cluck cluck!";
 }

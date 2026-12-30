@@ -11,7 +11,9 @@ public class Sheep : Animal
     {
     }
 
-    public override Product Produce() => new(ProductType.Wool, ConvertFeed(FeedPerKgOfWool));
+    protected override int FeedPerItem => FeedPerKgOfWool;
+
+    public override Product Produce() => new(ProductType.Wool, ReadyItems);
 
     public override string MakeSound() => "Baa!";
 }

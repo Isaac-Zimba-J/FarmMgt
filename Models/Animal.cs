@@ -43,6 +43,7 @@ public abstract class Animal : FarmEntity
     public Product CollectProduct()
     {
         Product batch = Produce();
+        _unusedFeed %= FeedPerItem;
         if (!batch.IsEmpty)
         {
             Store(batch, ActionType.Collect);
@@ -50,16 +51,11 @@ public abstract class Animal : FarmEntity
         return batch;
     }
 
-    /// <summary>
-    /// Uses up eaten feed and returns how many times feedPerItem fitted into it.
-    /// Any remainder is kept for next time.
-    /// </summary>
-    protected int ConvertFeed(int feedPerItem)
-    {
-        int items = _unusedFeed / feedPerItem;
-        _unusedFeed %= feedPerItem;
-        return items;
-    }
+    /// <summary>Units of feed needed to make one item of product.</summary>
+    protected abstract int FeedPerItem { get; }
+
+    /// <summary>Items the uncollected feed is enough for. CollectProduct keeps the remainder.</summary>
+    protected int ReadyItems => _unusedFeed / FeedPerItem;
 
     public override void PassDay()
     {

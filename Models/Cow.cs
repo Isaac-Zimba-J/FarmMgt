@@ -11,7 +11,9 @@ public class Cow : Animal
     {
     }
 
-    public override Product Produce() => new(ProductType.Milk, ConvertFeed(1) * LitresPerFeedUnit);
+    protected override int FeedPerItem => 1;
+
+    public override Product Produce() => new(ProductType.Milk, ReadyItems * LitresPerFeedUnit);
 
     public override string MakeSound() => "Moo!";
 }
